@@ -1,0 +1,768 @@
+{
+  "name": "Proyect_final",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -688,
+        -80
+      ],
+      "id": "645210d4-5506-4d74-9763-43d9d1bc7c6d",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1NOlEc7eIU8lsYqVJNTXFO6sH4Eok0nVyOUfc_LvXhdA",
+          "mode": "list",
+          "cachedResultName": "alumnos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NOlEc7eIU8lsYqVJNTXFO6sH4Eok0nVyOUfc_LvXhdA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Nota",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NOlEc7eIU8lsYqVJNTXFO6sH4Eok0nVyOUfc_LvXhdA/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -464,
+        -80
+      ],
+      "id": "b52d3140-966c-4403-a101-5d81c4eb7395",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pPQGgm5Px1BxS171",
+          "name": "Kevin Valenzuela"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "692d08e7-56d3-46e2-8589-7ce42c18914a",
+              "leftValue": "={{ $json.Nota_Actual }}",
+              "rightValue": 7,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        -80
+      ],
+      "id": "43319cb6-745a-43a3-b707-df98abbee98c",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Genera un correo HTML de felicitación de alta calidad visual y diseño moderno. Usa exactamente estos datos:\n- NIE: {{ $json.NIE }}\n- Nombre: {{ $json.Nombre }}\n- Nota: {{ $json.Nota_Actual }} / 10\n- Módulo superado: {{ $json.columna_Actualizar.replace('Finalizado_', '').replace('Modulo', 'Módulo ') }}\n\nEl diseño debe ser elegante, estilo \"tarjeta de reconocimiento\", utilizando estilos CSS inline. Usa un contenedor principal con fondo #1a1a2e, bordes redondeados (12px), un padding interior de 30px y una fuente limpia como 'Segoe UI', Arial, sans-serif.\n\nEstructura estricta del contenido:\n\n1. ENCABEZADO: Barra superior dorada (#d4af37) de 6px con bordes superiores redondeados. Un icono de trofeo 🏆 centrado, dentro de un círculo con borde dorado sutil. Debajo, un badge elegante que diga \"Logro Extraordinario\" (fondo #d4af37, texto #1a1a2e, padding 4px 12px, border-radius 20px, negrita). Debajo del badge, el NIE del estudiante en color rgba(255,255,255,0.6) en tamaño 12px.\n\n2. SALUDO PERSONALIZADO: Dirígete a {{ $json.Nombre }} con genuino entusiasmo. Felicítalo por su nota de {{ $json.Nota_Actual }} sobre 10, destacando que es el resultado de su esfuerzo real.\n\n3. FRASE INSPIRACIONAL: Una caja destacada (fondo #2a2a3e, borde izquierdo de 4px sólido #d4af37, padding 15px 20px, border-radius 4px, texto en cursiva color blanco). Escribe una frase original, poderosa y motivadora sobre la perseverancia y el aprendizaje, dirigida directamente al estudiante.\n\n4. MENSAJE MOTIVADOR (3 párrafos bien espaciados, color rgba(255,255,255,0.85)):\n   - Párrafo 1: Celebra específicamente que ha aprobado el {{ $json.columna_Actualizar.replace('Finalizado_', '').replace('Modulo', 'Módulo ') }} y lo que este paso significa para su futuro.\n   - Párrafo 2: Motívalo a seguir creciendo, recordándole que los conceptos aprendidos en este módulo son herramientas para resolver problemas del mundo real.\n   - Párrafo 3: Cierra con una frase de aliento que lo impulse a continuar su camino con determinación.\n\n5. RECONOCIMIENTO FINAL: Centrado, tamaño 18px, color dorado #d4af37, en negrita. Un texto similar a: \"Tu esfuerzo habla por ti, {{ $json.Nombre }}. ¡Sigue brillando!\".\n\n6. FIRMA: Alineada a la derecha o centrada, en color blanco mate. \"Prof. Kevin Valenzuela — {{ $json.columna_Actualizar.replace('Finalizado_', '').replace('Modulo', 'Módulo ') }}\".\n\nDevuelve SOLO el código HTML con estilos inline. Sin DOCTYPE, sin etiquetas html/head/body, sin formato markdown de código (```html), y sin ninguna explicación adicional al principio o al final.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        432,
+        -368
+      ],
+      "id": "62e3a0c5-f5ee-4de3-9993-945113b41b9e",
+      "name": "AI Agent",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Actúa como un tutor pedagógico altamente empático y experto en tecnología. Tu objetivo es generar un correo HTML de apoyo académico para un estudiante que debe realizar una reposición. \n\nDATOS DEL ESTUDIANTE:\n- NIE: {{ $json.NIE }}\n- Nombre: {{ $json.Nombre }}\n- Nota: {{ $json.Nota_Actual }} / 10\n- Módulo a recuperar: {{ $json.columna_Actualizar.replace('Finalizado_', '').replace('Modulo', 'Módulo ') }}\n- Tema Central del Módulo: \"{{ $json.Tema__Del_Modulo }}\"\n\nINSTRUCCIONES CRÍTICAS DE DISEÑO Y TONO:\n- Usa estilos CSS inline. Fondo general del correo: #f4f6f9.\n- NUNCA uses palabras como \"reprobado\", \"fracaso\", \"suspenso\" o \"malo\". Usa \"oportunidad de mejora\", \"áreas por fortalecer\" o \"camino al éxito\".\n- El tono debe ser de un \"Coach\" educativo que cree ciegamente en el potencial de {{ $json.Nombre }}.\n\nESTRUCTURA ESTRICTA DEL HTML:\n\n1. ENCABEZADO: Fondo #0f3460, padding 20px. Un badge elegante que diga \"{{ $json.columna_Actualizar.replace('Finalizado_', '').replace('Modulo', 'Módulo ') }} — Plan de Estudio\" (fondo blanco, texto #0f3460, bordes redondeados). Título principal: \"¡Tú puedes lograrlo, {{ $json.Nombre }}!\" en color blanco. NIE en 12px color rgba(255,255,255,0.6) debajo del título.\n\n2. MENSAJE EMPÁTICO Y MOTIVADOR: Redacta 2 párrafos cortos (color #1a1a2e). \n   - Párrafo 1: Reconoce que la nota de {{ $json.Nota_Actual }} muestra que hay áreas por fortalecer, pero enmárcalo como una oportunidad de crecimiento. \n   - Párrafo 2: Hazle saber que la reposición es el camino que los grandes superan con dedicación, y que estás convencido de que tiene todo lo necesario para lograrlo.\n\n3. FRASE INSPIRACIONAL: Una caja con fondo blanco, borde izquierdo sólido azul #378ADD de 5px, padding de 15px. Escribe una frase original y poderosa sobre la resiliencia y la capacidad de superarse.\n\n4. SECCIÓN DE TEMAS DINÁMICOS (GENERACIÓN IA): \n   - Título: \"Temas clave para tu reposición:\" en color #0f3460.\n   - INVESTIGACIÓN: Basándote en el TEMA CENTRAL (\"{{ $json.Temas_Del_Modulo }}\"), actúa como un experto y deduce cuáles son los 5 o 6 subtemas más importantes que el estudiante debe dominar.\n   - TARJETAS: Genera una tarjeta de estudio para cada subtema deducido. Cada tarjeta debe tener: Fondo blanco #ffffff, texto #1a1a2e, un icono representativo (emoji), el nombre del subtema en negrita y una lista corta de conceptos a repasar. \n   - BORDES DE PRIORIDAD: Asigna un borde izquierdo a cada tarjeta según su dificultad: Rojo #E24B4A (alta prioridad), Naranja #BA7517 (prioridad media), Verde #639922 (menor prioridad).\n\n5. ESTRATEGIA DE ESTUDIO: Sección con título en #0f3460 y 3 consejos concretos de estudio adaptados para superar este módulo en particular.\n\n6. CIERRE Y FIRMA: \n   - Mensaje final de 2 oraciones muy emotivas.\n   - Frase de cierre en negrita color #0f3460: \"¡Tú tienes el potencial, {{ $json.Nombre }}. Ahora demuéstratelo!\"\n   - Firma: \"Prof. Kevin Valenzuela — {{ $json.columna_Actualizar.replace('Finalizado_', '').replace('Modulo', 'Módulo ') }}\".\n\nREQUISITO DE SALIDA: Devuelve SOLO el código HTML con estilos inline. Sin DOCTYPE, sin etiquetas <html>, <body> o <head>. Sin bloques de código markdown (```html). Sin explicaciones de ningún tipo.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        432,
+        224
+      ],
+      "id": "77fe1b0f-d1a5-48d9-b5ad-f3dffd548d91",
+      "name": "AI Agent1",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        512,
+        448
+      ],
+      "id": "de6b3f30-4bc7-40a7-b13d-ef33c27f39bf",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "rtQb6BoboiDRrsYI",
+          "name": "Google Gemini clases"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Edit Fields1').item.json['Correro electronioc'] }}",
+        "subject": "=🏆 ¡Felicitaciones {{ $('Edit Fields1').item.json.Nombre }}! — Módulo Algoritmos | NIE: {{ $('Edit Fields1').item.json.NIE }}",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        784,
+        -368
+      ],
+      "id": "e3ff88a8-63dc-402b-b7e1-62d94222e690",
+      "name": "Send a message",
+      "webhookId": "c7f15c6d-14cb-457a-a20a-a80ff8ee23a3",
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "notesInFlow": false,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "uAD7m6Im34SO2ol1",
+          "name": "kevin valewnzuela"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        512,
+        -144
+      ],
+      "id": "5b362d94-ba3d-4e0e-b982-d6d9564d68ca",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "rtQb6BoboiDRrsYI",
+          "name": "Google Gemini clases"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Edit Fields1').item.json['Correro electronioc'] }}",
+        "subject": "=📚 Plan de Estudio — Módulo {{ $('Edit Fields1').item.json.Tema__Del_Modulo }}| {{ $('Edit Fields1').item.json.Nombre }} | NIE: {{ $('Edit Fields1').item.json.NIE }}",
+        "message": "={{ $json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        784,
+        224
+      ],
+      "id": "5bef2170-6fbd-4565-8e98-5a2ead610de6",
+      "name": "Send a message1",
+      "webhookId": "43ec5ecd-87b8-4a53-8a6d-c26b622fda7d",
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "uAD7m6Im34SO2ol1",
+          "name": "kevin valewnzuela"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "sendTo": "=kevin.valenzuela@clases.edu.sv",
+        "subject": "=✅ Reporte Final: {{ $json.data.length }} alumnos procesados con éxito",
+        "message": "=<table style=\"width: 100%; border-collapse: collapse;\">\n    <thead>\n        <tr style=\"background-color: #3498db; color: white;\">\n            <th style=\"padding: 10px; border: 1px solid #ddd;\">Nombre</th>\n            <th style=\"padding: 10px; border: 1px solid #ddd;\">Correo Electrónico</th>\n            <th style=\"padding: 10px; border: 1px solid #ddd;\">Estado</th>\n        </tr>\n    </thead>\n    <tbody>\n        {{ $json.data.map(alumno => `\n        <tr>\n            <td style=\"padding: 10px; border: 1px solid #ddd;\">${alumno.Nombre}</td>\n            <td style=\"padding: 10px; border: 1px solid #ddd;\">${alumno.Email}</td>\n            <td style=\"padding: 10px; border: 1px solid #ddd; text-align: center; color: green; font-weight: bold;\">\n                ${alumno.Estado}\n            </td>\n        </tr>\n        `).join('') }}\n    </tbody>\n</table>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1680,
+        64
+      ],
+      "id": "f6d3ca3f-44b9-4f62-8eb1-5cf5eed6e1a9",
+      "name": "Send a message2",
+      "webhookId": "08001faa-cf85-4701-871c-f567bb5409e6",
+      "executeOnce": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "uAD7m6Im34SO2ol1",
+          "name": "kevin valewnzuela"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1008,
+        -240
+      ],
+      "id": "9d055331-c3ce-435e-b866-b5ba7d8b27dd",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "3c4336ec-a788-4acc-9ea2-aff71be7fb21",
+              "leftValue": "={{ $json.Nota_Actual }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        -16,
+        -80
+      ],
+      "id": "00775db8-8711-450e-97e1-d1ae2c77ecbc",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b004e05d-6041-431e-b6f0-814fda07b7d2",
+              "name": "NIE",
+              "value": "={{ $json.NIE }}",
+              "type": "string"
+            },
+            {
+              "id": "d2357fe9-6692-48f5-ad55-4ddbd6aee8c5",
+              "name": "Nombre",
+              "value": "={{ $json.Nombre }}",
+              "type": "string"
+            },
+            {
+              "id": "4197a17f-072c-4b0f-8ef5-afc7d19cf55d",
+              "name": "Nota_Actual",
+              "value": "={{ $json.Modulo1 && $json.Finalizado_Modulo1 !== 'SI' ? $json.Modulo1 : ($json.Modulo2 && $json.Finalizado_Modulo2 !== 'SI' ? $json.Modulo2 : ($json.Modulo3 && $json.Finalizado_modulo3 !== 'SI' ? $json.Modulo3 : ($json.Modulo4 && $json.Finalizado_Modulo4 !== 'SI' ? $json.Modulo4 : null))) }}",
+              "type": "number"
+            },
+            {
+              "id": "51e8672d-828b-4bc5-b336-212c39f07381",
+              "name": "Correro electronioc",
+              "value": "={{ $json['Correro electronioc'] }}",
+              "type": "string"
+            },
+            {
+              "id": "57b54a04-1ea5-4708-bcc0-08836a21989b",
+              "name": "columna_Actualizar",
+              "value": "={{ $json.Modulo1 && $json.Finalizado_Modulo1 !== 'SI' ? 'Finalizado_Modulo1' : ($json.Modulo2 && $json.Finalizado_Modulo2 !== 'SI' ? 'Finalizado_Modulo2' : ($json.Modulo3 && $json.Finalizado_modulo3 !== 'SI' ? 'Finalizado_modulo3' : ($json.Modulo4 && $json.Finalizado_Modulo4 !== 'SI' ? 'Finalizado_Modulo4' : ''))) }}",
+              "type": "string"
+            },
+            {
+              "id": "bbf6517b-a6b2-484b-a5d2-b57b41db6643",
+              "name": "=Tema__Del_Modulo",
+              "value": "={{ \n  (!$json.Finalizado_Modulo1 || $json.Finalizado_Modulo1 != 'SI') ? 'Identificación de hardware y software' : \n  ((!$json.Finalizado_Modulo2 || $json.Finalizado_Modulo2 != 'SI') ? 'Resolucion de problema con algoritmos' : \n  ((!$json.Finalizado_Modulo3 || $json.Finalizado_Modulo3 != 'SI') ? 'Desarrollo de sitios web' : \n  ((!$json.Finalizado_Modulo4 || $json.Finalizado_Modulo4 != 'SI') ? 'analisis y diseños de sistemas' : \n  'Repaso general del curso')))\n}}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -240,
+        -64
+      ],
+      "id": "2e27e4a4-cc6a-4976-bb80-27cc42dec058",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1NOlEc7eIU8lsYqVJNTXFO6sH4Eok0nVyOUfc_LvXhdA",
+          "mode": "list",
+          "cachedResultName": "alumnos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NOlEc7eIU8lsYqVJNTXFO6sH4Eok0nVyOUfc_LvXhdA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Nota",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1NOlEc7eIU8lsYqVJNTXFO6sH4Eok0nVyOUfc_LvXhdA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "NIE": "={{ $json.NIE }}",
+            "Finalizado_Modulo1": "={{ $json.columna_Actualizar == 'Finalizado_Modulo1' ? 'SI' : $json.Finalizado_Modulo1 }}",
+            "Finalizado_Modulo2": "={{ $json.columna_Actualizar == 'Finalizado_Modulo2' ? 'SI' : $json.Finalizado_Modulo1 }}",
+            "Finalizado_Modulo3": "={{ $json.columna_Actualizar== 'Finalizado_Modulo3' ? 'SI' : $json.Finalizado_Modulo3 }}",
+            "Finalizado_Modulo4": "={{ $json.columna_Actualizar == 'Finalizado_Modulo4' ? 'SI' : $json.Finalizado_Modulo4 }}"
+          },
+          "matchingColumns": [
+            "NIE"
+          ],
+          "schema": [
+            {
+              "id": "NIE",
+              "displayName": "NIE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Modulo1",
+              "displayName": "Modulo1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Modulo2",
+              "displayName": "Modulo2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Modulo3",
+              "displayName": "Modulo3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Modulo4",
+              "displayName": "Modulo4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Correro electronioc",
+              "displayName": "Correro electronioc",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Finalizado_Modulo1",
+              "displayName": "Finalizado_Modulo1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Finalizado_Modulo2",
+              "displayName": "Finalizado_Modulo2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Finalizado_Modulo3",
+              "displayName": "Finalizado_Modulo3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Finalizado_Modulo4",
+              "displayName": "Finalizado_Modulo4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "error",
+              "displayName": "error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1232,
+        -192
+      ],
+      "id": "60b26529-a47c-4f69-8aa7-406530557ab8",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "pPQGgm5Px1BxS171",
+          "name": "Kevin Valenzuela"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1008,
+        112
+      ],
+      "id": "63af546a-6461-4f45-bd14-db01d04dae1d",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Buscamos en los nodos originales\n// Asegúrate de que tus nodos se llamen exactamente \"Merge\" y \"Merge1\"\nconst aprobados = $(\"Merge\").all();\nconst reprobados = $(\"Merge1\").all();\n\nlet listaAlumnos = [];\n\n// Función para buscar el correo sin importar si tiene espacios o tildes\nfunction buscarEmail(item) {\n    return item.json[\"Correro electronioc\"] || \n           item.json[\"correo electronic\"] || \n           item.json[\"Correo Electronico\"] || \n           item.json[\"Email\"] || \n           \"N/A\";\n}\n\n// 2. Procesamos Aprobados\naprobados.forEach(item => {\n    if (item.json.Nombre) {\n        listaAlumnos.push({\n            Nombre: item.json.Nombre,\n            Email: buscarEmail(item),\n            Estado: \"Enviado ✅\"\n        });\n    }\n});\n\n// 3. Procesamos Reprobados\nreprobados.forEach(item => {\n    if (item.json.Nombre) {\n        listaAlumnos.push({\n            Nombre: item.json.Nombre,\n            Email: buscarEmail(item),\n            Estado: \"Enviado ✅\"\n        });\n    }\n});\n\n// 4. Paquete único para Gmail\nreturn [{ json: { data: listaAlumnos, total: listaAlumnos.length } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1456,
+        64
+      ],
+      "id": "15505293-9045-4da9-9935-816d1a888d2d",
+      "name": "Code in JavaScript",
+      "executeOnce": true
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1232,
+        64
+      ],
+      "id": "d937b983-1971-4022-b867-5942f2274982",
+      "name": "Merge2",
+      "executeOnce": true
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message1": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message2": {
+      "main": [
+        []
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge2",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Update row in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge2": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "2d3969a2-3760-4593-a1d3-4137b14bfc9e",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "470de8576529a9644f4a8141df49435772709f5596f4857efd7cc0dd109b53c5"
+  },
+  "id": "tdocplnlqWoF1nuFWR7Kb",
+  "tags": []
+}
